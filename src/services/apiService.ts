@@ -4,7 +4,7 @@ import { handleError } from '../utils/errorHandler';
 export class ApiService {
   private baseUrl: string = 'https://dummyjson.com';
 
-  async getAllProducts(): Promise {
+async getAllProducts(): Promise<Product[]> {
     try {
       const response = await fetch(`${this.baseUrl}/products?limit=10`);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -29,7 +29,7 @@ export class ApiService {
     }
   }
 
-  async getProductById(id: number): Promise {
+  async getProductById(id: number): Promise<Product | null> {
     try {
       const response = await fetch(`${this.baseUrl}/products/${id}`);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -52,7 +52,7 @@ export class ApiService {
     }
   }
 
-  async searchProducts(query: string): Promise {
+  async searchProducts(query: string): Promise<Product[]> {
     try {
       const response = await fetch(`${this.baseUrl}/products/search?q=${query}`);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
