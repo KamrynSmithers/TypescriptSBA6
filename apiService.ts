@@ -1,5 +1,5 @@
-import { Product } from '../models/Product';
-import { handleError } from '../utils/errorHandler';
+import { Product } from './src/models/Product';
+import { handleError } from './src/utils/errorHandler';
 
 export class ApiService {
   private baseUrl: string = 'https://dummyjson.com';
